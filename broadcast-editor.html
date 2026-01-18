@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Pengumuman - Kolas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding-bottom: 40px;
+        }
+
+        .header-blue {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            padding: 30px 20px 60px 20px;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        .glass-card {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-top: -40px;
+            border: 1px solid #f1f5f9;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="header-blue flex items-center justify-between">
+        <a href="dashboard-leader.html" class="text-white bg-white/20 w-10 h-10 rounded-full flex items-center justify-center">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h1 class="text-white font-bold italic">Broadcast Pesan</h1>
+        <div class="w-10"></div> </div>
+
+    <div class="px-6">
+        <div class="glass-card">
+            <label class="text-[11px] font-bold text-gray-400 uppercase tracking-widest ml-1">Kategori Pesan</label>
+            <div class="grid grid-cols-3 gap-2 mt-2 mb-6">
+                <button onclick="selectCategory(this)" class="cat-btn py-2 px-1 rounded-xl border-2 border-blue-100 text-[10px] font-bold text-blue-600 bg-blue-50 active">
+                    URGENT
+                </button>
+                <button onclick="selectCategory(this)" class="cat-btn py-2 px-1 rounded-xl border-2 border-gray-100 text-[10px] font-bold text-gray-400">
+                    INFO
+                </button>
+                <button onclick="selectCategory(this)" class="cat-btn py-2 px-1 rounded-xl border-2 border-gray-100 text-[10px] font-bold text-gray-400">
+                    ACARA
+                </button>
+            </div>
+
+            <label class="text-[11px] font-bold text-gray-400 uppercase tracking-widest ml-1">Judul Pengumuman</label>
+            <input type="text" placeholder="Contoh: Iuran Kas Mingguan" class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl py-3 px-4 mt-2 mb-5 text-sm font-semibold focus:bg-white transition">
+
+            <label class="text-[11px] font-bold text-gray-400 uppercase tracking-widest ml-1">Isi Pesan</label>
+            <textarea rows="6" placeholder="Tulis instruksi atau informasi lengkap di sini..." class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl py-3 px-4 mt-2 text-sm leading-relaxed focus:bg-white transition"></textarea>
+            
+            <div class="flex items-center mt-4 p-3 bg-blue-50 rounded-2xl border border-blue-100">
+                <i class="fas fa-info-circle text-blue-500 text-sm mr-3"></i>
+                <p class="text-[9px] text-blue-700 font-bold leading-tight">Pesan ini akan muncul sebagai notifikasi di dashboard semua anggota kelas.</p>
+            </div>
+        </div>
+
+        <div class="mt-8 space-y-4">
+            <button onclick="sendBroadcast()" id="sendBtn" class="w-full py-4 bg-blue-600 text-white font-bold rounded-2xl shadow-lg shadow-blue-200 active:scale-95 transition flex items-center justify-center space-x-2">
+                <i class="fas fa-paper-plane"></i>
+                <span>Kirim Pengumuman</span>
+            </button>
+            
+            <button class="w-full py-4 bg-white border-2 border-gray-100 text-gray-400 font-bold rounded-2xl active:bg-gray-50 transition">
+                Simpan Draft
+            </button>
+        </div>
+    </div>
+
+    <div id="successOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[200] hidden flex items-center justify-center p-10">
+        <div class="bg-white rounded-[40px] p-8 text-center animate-bounce-short">
+            <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">Berhasil Dikirim!</h3>
+            <p class="text-sm text-gray-500 mt-2 italic">Seluruh warga kelas telah menerima pesan ini.</p>
+        </div>
+    </div>
+
+    <script>
+        function selectCategory(btn) {
+            // Reset all buttons
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.classList.remove('border-blue-500', 'text-blue-600', 'bg-blue-50');
+                b.classList.add('border-gray-100', 'text-gray-400');
+            });
+            // Highlight selected
+            btn.classList.remove('border-gray-100', 'text-gray-400');
+            btn.classList.add('border-blue-500', 'text-blue-600', 'bg-blue-50');
+        }
+
+        function sendBroadcast() {
+            const btn = document.getElementById('sendBtn');
+            const overlay = document.getElementById('successOverlay');
+            
+            btn.innerHTML = '<i class="fas fa-circle-notch animate-spin"></i> Mengirim...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    window.location.href = 'dashboard-leader.html';
+                }, 2000);
+            }, 1500);
+        }
+    </script>
+
+</body>
+</html>

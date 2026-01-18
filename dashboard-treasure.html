@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Bendahara - Kolas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .treasure-gradient {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            border-radius: 0 0 40px 40px;
+        }
+
+        /* Container utama agar scroll lancar */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 100px; /* Ruang untuk nav bawah */
+        }
+
+        .card-action {
+            transition: all 0.2s ease;
+        }
+
+        .card-action:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="main-content">
+        
+        <div class="treasure-gradient pt-12 pb-16 px-6 text-white shadow-lg">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h1 class="text-xl font-bold italic">Dashboard Bendahara</h1>
+                    <p class="text-emerald-100 text-xs mt-1">Laporan Januari 2026</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-white/20 border-2 border-white/50 flex items-center justify-center">
+                    <i class="fas fa-wallet text-2xl"></i>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <p class="text-emerald-100 text-[10px] uppercase font-bold tracking-widest">Total Saldo Kas</p>
+                <h2 class="text-4xl font-bold italic">Rp 2.450.000</h2>
+            </div>
+        </div>
+
+        <div class="px-6 -mt-8">
+            <div class="grid grid-cols-2 gap-4">
+                <a href="add-income.html" class="card-action bg-white p-5 rounded-3xl shadow-xl border border-emerald-50 flex flex-col items-center">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-2 text-xl">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-700">Pemasukan</span>
+                </a>
+                <a href="add-expense.html" class="card-action bg-white p-5 rounded-3xl shadow-xl border border-rose-50 flex flex-col items-center">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-500 rounded-2xl flex items-center justify-center mb-2 text-xl">
+                        <i class="fas fa-minus-circle"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-700">Pengeluaran</span>
+                </a>
+            </div>
+        </div>
+
+        <main class="px-6 mt-8 space-y-6">
+            <section>
+                <div class="flex justify-between items-center mb-4 px-2">
+                    <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest italic">Belum Bayar Kas</h2>
+                    <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg">8 Siswa</span>
+                </div>
+                
+                <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="p-4 flex items-center justify-between border-b border-gray-50">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-[10px] font-bold text-blue-600">AP</div>
+                            <span class="text-xs font-bold text-gray-700 italic">Adit Pratama</span>
+                        </div>
+                        <a href="https://wa.me/62812345678" class="text-[10px] font-bold text-emerald-500 border border-emerald-200 px-3 py-1 rounded-full active:bg-emerald-50">Tagih</a>
+                    </div>
+                    <div class="p-4 flex items-center justify-between border-b border-gray-50">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center text-[10px] font-bold text-pink-600">BS</div>
+                            <span class="text-xs font-bold text-gray-700 italic">Bella Safira</span>
+                        </div>
+                        <a href="https://wa.me/62812345678" class="text-[10px] font-bold text-emerald-500 border border-emerald-200 px-3 py-1 rounded-full active:bg-emerald-50">Tagih</a>
+                    </div>
+                    <a href="unpaid-list.html" class="block w-full py-4 text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest hover:bg-gray-50 transition">Lihat Selengkapnya</a>
+                </div>
+            </section>
+
+            <section class="pb-6">
+                <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 px-2 italic">Laporan</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="monthly-report.html" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-3 active:bg-gray-50 transition">
+                        <i class="fas fa-file-invoice-dollar text-emerald-500"></i>
+                        <span class="text-[11px] font-bold text-gray-600 italic">Bulanan</span>
+                    </a>
+                    <a href="cash-settings.html" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-3 active:bg-gray-50 transition">
+                        <i class="fas fa-cog text-blue-500"></i>
+                        <span class="text-[11px] font-bold text-gray-600 italic">Pengaturan</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-8 py-4 flex justify-between items-center z-[100]">
+        <a href="dashboard-treasure.html" class="text-emerald-600 flex flex-col items-center">
+            <i class="fas fa-wallet text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Dashboard</span>
+        </a>
+        <a href="finance-tracker-treasure.html" class="text-gray-400 flex flex-col items-center">
+            <i class="fas fa-history text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Riwayat</span>
+        </a>
+        <a href="profile-treasure.html" class="text-gray-400 flex flex-col items-center">
+            <i class="fas fa-user-circle text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Profil</span>
+        </a>
+    </nav>
+
+</body>
+</html>

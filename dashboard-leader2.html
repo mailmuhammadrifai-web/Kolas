@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Wakil Ketua - Kolas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f5f3ff;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .leader2-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border-radius: 0 0 40px 40px;
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 100px;
+        }
+
+        .action-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .action-card:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="main-content">
+        <div class="leader2-gradient pt-12 pb-16 px-6 text-white shadow-lg">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h1 class="text-xl font-bold italic">Dashboard Wakil 🥈</h1>
+                    <p class="text-indigo-100 text-xs mt-1">Siap bantu pimpin kelas hari ini.</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-white/20 border-2 border-white/50 flex items-center justify-center">
+                    <i class="fas fa-user-shield text-2xl"></i>
+                </div>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md p-4 rounded-3xl border border-white/10 mt-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-50">Log Aktivitas Pengurus</span>
+                    <span class="text-[10px] bg-indigo-400 px-2 py-0.5 rounded-full">Baru</span>
+                </div>
+                <p class="text-xs mt-2 italic">"Bendahara baru saja memperbarui laporan kas mingguan."</p>
+            </div>
+        </div>
+
+        <div class="px-6 -mt-8">
+            <div class="grid grid-cols-2 gap-4">
+                <a href="evaluasi-pengurus.html" class="action-card bg-white p-5 rounded-3xl shadow-xl border border-indigo-50 flex flex-col items-center">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mb-2 text-xl">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-700">Cek Tugas</span>
+                </a>
+                <a href="koordinasi-event.html" class="action-card bg-white p-5 rounded-3xl shadow-xl border border-purple-50 flex flex-col items-center">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-2 text-xl">
+                        <i class="fas fa-calendar-star"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-700">Project Kelas</span>
+                </a>
+            </div>
+        </div>
+
+        <main class="px-6 mt-8 space-y-6">
+            <section>
+                <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 px-2 italic">Monitoring Pengurus</h2>
+                <div class="space-y-3">
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center text-sm">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-700 italic">Sekretaris</h4>
+                                <p class="text-[9px] text-green-500 font-bold">Semua Jadwal Terupdate</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-check-circle text-green-400"></i>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-500 flex items-center justify-center text-sm">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-700 italic">Bendahara</h4>
+                                <p class="text-[9px] text-amber-500 font-bold">1 Laporan Perlu Review</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-exclamation-circle text-amber-400"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pb-6">
+                <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 px-2 italic">Akses Cepat</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="broadcast-editor.html" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-3 active:bg-indigo-50 transition">
+                        <i class="fas fa-comment-dots text-indigo-500"></i>
+                        <span class="text-[11px] font-bold text-gray-600 italic">Chat Internal</span>
+                    </a>
+                    <a href="class-member-list.html" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-3 active:bg-indigo-50 transition">
+                        <i class="fas fa-users-cog text-purple-500"></i>
+                        <span class="text-[11px] font-bold text-gray-600 italic">Atur Anggota</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-8 py-4 flex justify-between items-center z-[100]">
+        <a href="dashboard-leader2.html" class="text-indigo-600 flex flex-col items-center">
+            <i class="fas fa-user-shield text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Dashboard</span>
+        </a>
+        <a href="class-member-list.html" class="text-gray-400 flex flex-col items-center">
+            <i class="fas fa-users text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Anggota</span>
+        </a>
+        <a href="profile-leader2.html" class="text-gray-400 flex flex-col items-center">
+            <i class="fas fa-user-circle text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Profil</span>
+        </a>
+    </nav>
+
+</body>
+</html>

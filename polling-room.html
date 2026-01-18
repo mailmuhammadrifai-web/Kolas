@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Kelas - Kolas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding-bottom: 50px;
+        }
+
+        .header-purple {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            padding: 30px 20px 60px 20px;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        .poll-card {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-top: -40px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .option-box {
+            transition: all 0.3s ease;
+            border: 2px solid #f1f5f9;
+        }
+
+        .option-box.active {
+            border-color: #6366f1;
+            background-color: #f5f3ff;
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 10px;
+            background: #e2e8f0;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #6366f1, #a855f7);
+            transition: width 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="header-purple flex items-center justify-between">
+        <a href="dashboard-leader.html" class="text-white bg-white/20 w-10 h-10 rounded-full flex items-center justify-center">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h1 class="text-white font-bold italic text-lg">Voting Kelas</h1>
+        <button class="text-white bg-white/20 px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest">
+            Baru
+        </button>
+    </div>
+
+    <div class="px-6">
+        <div class="poll-card">
+            <div class="flex items-center space-x-2 mb-4">
+                <span class="bg-green-100 text-green-600 text-[9px] font-bold px-2 py-1 rounded-md uppercase">Aktif</span>
+                <span class="text-[10px] text-gray-400 font-bold italic">Berakhir dalam 2 hari</span>
+            </div>
+            
+            <h2 class="text-lg font-bold text-gray-800 leading-tight">Ke mana tujuan perpisahan kelas tahun ini?</h2>
+            <p class="text-xs text-gray-400 mt-2 italic">Dibuat oleh: Ketua Kelas</p>
+
+            <div class="mt-6 space-y-4">
+                <div onclick="vote(this)" class="option-box p-4 rounded-2xl cursor-pointer">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm font-bold text-gray-700 italic">Pantai Anyer</span>
+                        <span class="text-[10px] font-bold text-indigo-600">45%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                </div>
+
+                <div onclick="vote(this)" class="option-box p-4 rounded-2xl cursor-pointer">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm font-bold text-gray-700 italic">Villa Puncak</span>
+                        <span class="text-[10px] font-bold text-indigo-600">30%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%"></div>
+                    </div>
+                </div>
+
+                <div onclick="vote(this)" class="option-box p-4 rounded-2xl cursor-pointer">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm font-bold text-gray-700 italic">Museum & Edukasi</span>
+                        <span class="text-[10px] font-bold text-indigo-600">25%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 25%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-[10px] text-center text-gray-400 mt-6 italic">Total Suara: 28 dari 32 Siswa</p>
+        </div>
+
+        <div class="mt-8">
+            <button class="w-full py-4 bg-indigo-600 text-white font-bold rounded-2xl shadow-lg shadow-indigo-200 active:scale-95 transition flex items-center justify-center space-x-2">
+                <i class="fas fa-plus-circle"></i>
+                <span>Buat Voting Baru</span>
+            </button>
+        </div>
+
+        <div class="mt-10">
+            <h3 class="text-[11px] font-bold text-gray-400 uppercase tracking-widest ml-2 mb-4">Riwayat Voting</h3>
+            <div class="bg-white p-4 rounded-2xl border border-gray-100 flex items-center justify-between opacity-70">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 bg-gray-100 text-gray-400 rounded-xl flex items-center justify-center italic font-bold text-xs">Selesai</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-700 italic">Warna Kaos Kelas</h4>
+                        <p class="text-[9px] text-gray-400">Pemenang: Biru Navy</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-300 text-[10px]"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function vote(element) {
+            // Reset all
+            document.querySelectorAll('.option-box').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Select current
+            element.classList.add('active');
+            
+            // Animasi sederhana
+            element.style.transform = "scale(0.98)";
+            setTimeout(() => {
+                element.style.transform = "scale(1)";
+                alert("Terima kasih! Suara Anda telah direkam.");
+            }, 100);
+        }
+    </script>
+
+</body>
+</html>

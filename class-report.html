@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Kelas - Kolas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding-bottom: 50px;
+        }
+
+        .header-navy {
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            padding: 30px 20px 60px 20px;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        .report-card {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-top: -40px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 150px;
+            padding-top: 20px;
+        }
+
+        .bar {
+            width: 30px;
+            background: linear-gradient(to top, #3b82f6, #60a5fa);
+            border-radius: 8px 8px 4px 4px;
+            position: relative;
+            transition: height 1s ease-in-out;
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            font-weight: bold;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="header-navy flex items-center justify-between">
+        <a href="dashboard-leader.html" class="text-white bg-white/10 w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h1 class="text-white font-bold italic text-lg">Analitik Kelas</h1>
+        <button class="text-white/50"><i class="fas fa-download"></i></button>
+    </div>
+
+    <div class="px-6">
+        <div class="report-card mb-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-sm font-bold text-gray-700 italic">Kehadiran (7 Hari Terakhir)</h2>
+                <span class="text-[10px] font-bold text-blue-500 bg-blue-50 px-2 py-1 rounded-lg italic">Rata-rata: 96%</span>
+            </div>
+
+            <div class="bar-chart">
+                <div class="bar" style="height: 90%"><span class="bar-label">Sen</span></div>
+                <div class="bar" style="height: 95%"><span class="bar-label">Sel</span></div>
+                <div class="bar" style="height: 85%"><span class="bar-label">Rab</span></div>
+                <div class="bar" style="height: 100%"><span class="bar-label">Kam</span></div>
+                <div class="bar" style="height: 92%"><span class="bar-label">Jum</span></div>
+                <div class="bar" style="height: 0%"><span class="bar-label">Sab</span></div>
+                <div class="bar" style="height: 0%"><span class="bar-label">Min</span></div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-[30px] p-6 shadow-sm border border-gray-100 space-y-6">
+            <h2 class="text-sm font-bold text-gray-700 italic border-b border-gray-50 pb-3">Kesehatan Kas</h2>
+            
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between text-[11px] font-bold mb-2">
+                        <span class="text-gray-400">SISWA SUDAH LUNAS</span>
+                        <span class="text-emerald-500">24/32</span>
+                    </div>
+                    <div class="w-full bg-gray-100 h-3 rounded-full overflow-hidden">
+                        <div class="bg-emerald-500 h-full rounded-full" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-[11px] font-bold mb-2">
+                        <span class="text-gray-400">TARGET DANA BULANAN</span>
+                        <span class="text-blue-500">Rp 500k / Rp 800k</span>
+                    </div>
+                    <div class="w-full bg-gray-100 h-3 rounded-full overflow-hidden">
+                        <div class="bg-blue-500 h-full rounded-full" style="width: 62%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-4">
+            <button class="py-4 bg-white border-2 border-gray-100 rounded-2xl text-xs font-bold text-gray-500 italic active:bg-gray-50">
+                <i class="fas fa-file-pdf mr-2 text-rose-500"></i>Eksport PDF
+            </button>
+            <button class="py-4 bg-white border-2 border-gray-100 rounded-2xl text-xs font-bold text-gray-500 italic active:bg-gray-50">
+                <i class="fas fa-share-alt mr-2 text-blue-500"></i>Bagikan
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>

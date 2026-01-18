@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Ketua Kelas - Kolas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding-bottom: 120px;
+        }
+
+        .header-king {
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            position: relative;
+        }
+
+        .avatar-king {
+            width: 110px;
+            height: 110px;
+            border-radius: 35px;
+            border: 4px solid #fbbf24; /* Border Emas */
+            margin: -55px auto 10px auto;
+            background-color: white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 10;
+        }
+
+        .crown-icon {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fbbf24;
+            font-size: 24px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="header-king">
+        <h1 class="text-white text-xl font-bold italic tracking-wide">Profil Utama</h1>
+        <p class="text-slate-400 text-[10px] uppercase tracking-[0.3em] mt-1">Class Commander</p>
+    </div>
+
+    <div class="px-6 relative">
+        <div class="avatar-king">
+            <i class="fas fa-crown crown-icon"></i>
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Ketua Kelas" class="rounded-[30px] w-full h-full bg-slate-50">
+        </div>
+        
+        <div class="text-center mt-4">
+            <h2 class="text-2xl font-bold text-gray-900 italic">Felix Anderson</h2>
+            <div class="inline-flex items-center bg-yellow-400 text-gray-900 text-[10px] font-black px-4 py-1.5 rounded-full mt-2 shadow-sm uppercase tracking-wider">
+                <i class="fas fa-star mr-1.5"></i> Ketua Kelas
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mt-8">
+            <div class="bg-white p-4 rounded-[25px] shadow-sm border border-gray-100 flex flex-col items-center">
+                <span class="text-[9px] font-bold text-gray-400 uppercase italic">Kepemimpinan</span>
+                <span class="text-lg font-bold text-indigo-600 mt-1">Level 12</span>
+            </div>
+            <div class="bg-white p-4 rounded-[25px] shadow-sm border border-gray-100 flex flex-col items-center">
+                <span class="text-[9px] font-bold text-gray-400 uppercase italic">Poin Wibawa</span>
+                <span class="text-lg font-bold text-yellow-500 mt-1">2.840</span>
+            </div>
+        </div>
+
+        <div class="mt-8 space-y-4">
+            <h3 class="text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-2 italic">Akses Komando</h3>
+            
+            <div class="bg-white rounded-[30px] overflow-hidden shadow-sm border border-gray-100">
+                <a href="verify-member.html" class="p-5 flex items-center justify-between border-b border-gray-50 active:bg-gray-50 transition">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-sm"><i class="fas fa-user-check"></i></div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800 italic">Validasi Anggota</p>
+                            <p class="text-[9px] text-gray-400">Terima/tolak warga baru</p>
+                        </div>
+                    </div>
+                    <span class="bg-rose-500 text-white text-[8px] px-2 py-0.5 rounded-full font-bold">3</span>
+                </a>
+                
+                <a href="class-report.html" class="p-5 flex items-center justify-between border-b border-gray-50 active:bg-gray-50 transition">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-sm"><i class="fas fa-chart-pie"></i></div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800 italic">Analitik Kelas</p>
+                            <p class="text-[9px] text-gray-400">Laporan performa semester</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-300 text-xs"></i>
+                </a>
+
+                <a href="edit-class-profile.html" class="p-5 flex items-center justify-between active:bg-gray-50 transition">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-slate-50 text-slate-600 rounded-xl flex items-center justify-center text-sm"><i class="fas fa-edit"></i></div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800 italic">Identitas Kelas</p>
+                            <p class="text-[9px] text-gray-400">Ganti nama & slogan kelas</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-300 text-xs"></i>
+                </a>
+            </div>
+
+            <button onclick="window.location.href='index.html'" class="w-full py-4 mt-6 bg-rose-50 text-rose-600 font-bold rounded-2xl flex items-center justify-center space-x-2 active:opacity-70 transition border border-rose-100 shadow-sm">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Keluar dari Panel Ketua</span>
+            </button>
+        </div>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-8 py-4 flex justify-between items-center z-50">
+        <a href="dashboard-leader.html" class="text-gray-400 flex flex-col items-center">
+            <i class="fas fa-crown text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Dashboard</span>
+        </a>
+        <a href="class-member-list.html" class="text-gray-400 flex flex-col items-center">
+            <i class="fas fa-users text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Anggota</span>
+        </a>
+        <a href="finance-tracker-leader.html" class="text-gray-400 flex flex-col items-center">
+            <i class="fas fa-wallet text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Keuangan</span>
+        </a>
+        <a href="profile-leader.html" class="text-blue-600 flex flex-col items-center">
+            <i class="fas fa-user-circle text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Profil</span>
+        </a>
+    </nav>
+
+</body>
+</html>

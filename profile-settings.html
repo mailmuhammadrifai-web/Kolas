@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - Kolas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .profile-gradient {
+            background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
+            border-radius: 0 0 40px 40px;
+        }
+
+        /* Container utama yang bisa di-scroll */
+        .content-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 100px; /* Jarak agar tidak tertutup nav bawah */
+        }
+
+        /* Animasi Toggle */
+        .toggle-dot {
+            transition: all 0.3s ease-in-out;
+        }
+        input:checked ~ .toggle-dot {
+            transform: translateX(100%);
+            background-color: #10b981;
+        }
+        input:checked ~ .toggle-bg {
+            background-color: #d1fae5;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="content-wrapper">
+        
+        <div class="profile-gradient pt-12 pb-16 px-6 text-center shadow-lg">
+            <div class="relative inline-block">
+                <div class="w-24 h-24 rounded-[30px] bg-white p-1 shadow-xl mx-auto">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar" class="rounded-[25px] bg-rose-50 w-full h-full">
+                </div>
+                <button class="absolute -bottom-1 -right-1 w-8 h-8 bg-white text-rose-500 rounded-xl shadow-lg flex items-center justify-center border-2 border-rose-500">
+                    <i class="fas fa-camera text-[10px]"></i>
+                </button>
+            </div>
+            <h2 class="text-xl font-bold mt-4 text-white">Budi Santoso</h2>
+            <p class="text-rose-100 text-xs font-medium">Anggota Kelas • XII-IPA 1</p>
+        </div>
+
+        <div class="px-6 space-y-6 mt-6">
+            
+            <div class="bg-white rounded-3xl p-5 shadow-sm flex justify-around border border-gray-100">
+                <div class="text-center">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase">Absensi</p>
+                    <p class="font-bold text-gray-800">98%</p>
+                </div>
+                <div class="w-px h-8 bg-gray-100"></div>
+                <div class="text-center">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase">Status Kas</p>
+                    <p class="font-bold text-green-500">Lunas</p>
+                </div>
+                <div class="w-px h-8 bg-gray-100"></div>
+                <div class="text-center">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase">Tugas</p>
+                    <p class="font-bold text-gray-800">12</p>
+                </div>
+            </div>
+
+            <section>
+                <h3 class="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-2">Akun Saya</h3>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+                    <div class="p-4 flex items-center justify-between border-b border-gray-50 active:bg-gray-50">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 bg-rose-50 text-rose-500 rounded-lg flex items-center justify-center text-sm"><i class="fas fa-user-edit"></i></div>
+                            <span class="text-sm font-semibold text-gray-700">Ubah Profil</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-300 text-[10px]"></i>
+                    </div>
+                    <div class="p-4 flex items-center justify-between active:bg-gray-50">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 bg-blue-50 text-blue-500 rounded-lg flex items-center justify-center text-sm"><i class="fas fa-lock"></i></div>
+                            <span class="text-sm font-semibold text-gray-700">Ganti Password</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-300 text-[10px]"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-2">Notifikasi</h3>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm font-semibold text-gray-700">Pengumuman Penting</span>
+                        <label class="flex items-center cursor-pointer">
+                            <div class="relative">
+                                <input type="checkbox" class="sr-only" checked>
+                                <div class="toggle-bg block bg-gray-200 w-10 h-6 rounded-full"></div>
+                                <div class="toggle-dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full shadow transition"></div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm font-semibold text-gray-700">Tagihan Uang Kas</span>
+                        <label class="flex items-center cursor-pointer">
+                            <div class="relative">
+                                <input type="checkbox" class="sr-only" checked>
+                                <div class="toggle-bg block bg-gray-200 w-10 h-6 rounded-full"></div>
+                                <div class="toggle-dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full shadow transition"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <div class="pt-4">
+                <button onclick="window.location.href='index.html'" class="w-full py-4 bg-white border border-rose-200 text-rose-500 font-bold rounded-2xl flex items-center justify-center space-x-2 active:bg-rose-50 transition">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Keluar dari Akun</span>
+                </button>
+                <p class="text-center text-[10px] text-gray-400 mt-6 pb-4 italic">Kolas - App v1.0.0</p>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-8 py-4 flex justify-between items-center z-[100]">
+        <a href="dashboard-member.html" class="text-gray-400 flex flex-col items-center">
+            <i class="fas fa-home text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Home</span>
+        </a>
+        <a href="class-schedule.html" class="text-gray-400 flex flex-col items-center">
+            <i class="fas fa-calendar-alt text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Jadwal</span>
+        </a>
+        <a href="finance-tracker.html" class="text-gray-400 flex flex-col items-center">
+            <i class="fas fa-wallet text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Kas</span>
+        </a>
+        <a href="profile-settings.html" class="text-rose-500 flex flex-col items-center">
+            <i class="fas fa-user-circle text-lg"></i>
+            <span class="text-[9px] mt-1 font-bold italic">Profil</span>
+        </a>
+    </nav>
+
+</body>
+</html>

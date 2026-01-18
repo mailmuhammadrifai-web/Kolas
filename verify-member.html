@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Anggota - Kolas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding-bottom: 40px;
+        }
+
+        .header-green {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            padding: 30px 20px 60px 20px;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        .content-card {
+            margin-top: -40px;
+        }
+
+        .member-item {
+            transition: all 0.3s ease;
+        }
+
+        .btn-approve {
+            background: linear-gradient(to right, #10b981, #34d399);
+        }
+
+        .btn-reject {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="header-green flex items-center justify-between shadow-lg">
+        <a href="dashboard-leader.html" class="text-white bg-white/20 w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h1 class="text-white font-bold italic text-lg">Verifikasi Warga</h1>
+        <div class="w-10 text-white text-right">
+            <i class="fas fa-user-plus text-sm"></i>
+        </div>
+    </div>
+
+    <div class="px-6 content-card">
+        
+        <div class="bg-white p-4 rounded-3xl shadow-sm border border-emerald-50 mb-6 flex items-center space-x-4">
+            <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-xl">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div>
+                <h2 class="text-xs font-bold text-gray-700 italic">Permintaan Bergabung</h2>
+                <p class="text-[10px] text-gray-400 font-medium leading-tight">Pastikan nama & NISN sesuai dengan data absensi asli kelas.</p>
+            </div>
+        </div>
+
+        <h3 class="text-[11px] font-bold text-gray-400 uppercase tracking-widest ml-2 mb-4">Menunggu Persetujuan (3)</h3>
+
+        <div class="space-y-4">
+            
+            <div id="member-1" class="member-item bg-white p-4 rounded-[30px] shadow-sm border border-gray-100">
+                <div class="flex items-center space-x-4 mb-4">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-12 h-12 rounded-2xl bg-slate-100">
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-800 italic">Felix Anderson</h4>
+                        <p class="text-[10px] text-gray-400 font-bold tracking-wider uppercase">NISN: 009283741</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="handleAction('member-1', 'Ditolak')" class="btn-reject py-3 rounded-2xl text-[11px] font-bold uppercase tracking-wider transition active:scale-95">Tolak</button>
+                    <button onclick="handleAction('member-1', 'Diterima')" class="btn-approve py-3 rounded-2xl text-[11px] font-bold text-white uppercase tracking-wider shadow-lg shadow-emerald-100 transition active:scale-95">Terima</button>
+                </div>
+            </div>
+
+            <div id="member-2" class="member-item bg-white p-4 rounded-[30px] shadow-sm border border-gray-100">
+                <div class="flex items-center space-x-4 mb-4">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Aria" class="w-12 h-12 rounded-2xl bg-slate-100">
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-800 italic">Aria Septiana</h4>
+                        <p class="text-[10px] text-gray-400 font-bold tracking-wider uppercase">NISN: 009283755</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="handleAction('member-2', 'Ditolak')" class="btn-reject py-3 rounded-2xl text-[11px] font-bold uppercase tracking-wider transition active:scale-95">Tolak</button>
+                    <button onclick="handleAction('member-2', 'Diterima')" class="btn-approve py-3 rounded-2xl text-[11px] font-bold text-white uppercase tracking-wider shadow-lg shadow-emerald-100 transition active:scale-95">Terima</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="empty-state" class="hidden py-20 text-center">
+            <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300">
+                <i class="fas fa-user-slash text-2xl"></i>
+            </div>
+            <p class="text-xs font-bold text-gray-400 italic">Semua permintaan sudah diproses!</p>
+        </div>
+    </div>
+
+    <script>
+        let count = 2;
+        function handleAction(id, status) {
+            const el = document.getElementById(id);
+            el.style.opacity = "0";
+            el.style.transform = "translateX(20px)";
+            
+            setTimeout(() => {
+                el.remove();
+                count--;
+                if(count === 0) {
+                    document.getElementById('empty-state').classList.remove('hidden');
+                }
+            }, 300);
+
+            // Simulasi notifikasi
+            console.log(`Anggota ${id} telah ${status}`);
+        }
+    </script>
+
+</body>
+</html>
